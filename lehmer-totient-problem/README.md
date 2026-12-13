@@ -1,6 +1,10 @@
 # Lehmer's totient problem
 
-**Is there a composite integer n with φ(n) | n − 1?** (φ is Euler's totient.)
+**Is there a composite integer n with φ(n) | n − 1?**
+
+Here φ(n) is Euler's totient function: the number of integers from 1 to n that share no
+common factor with n. For example φ(10) = 4, counting 1, 3, 7 and 9. The bar means
+"divides". Other terms are in the [Glossary](#glossary).
 
 For a prime p, φ(p) = p − 1, so the divisibility holds trivially. D. H. Lehmer asked in 1932
 whether it can hold for a composite n. No example is known, and no proof that none exists.
@@ -18,6 +22,37 @@ A single composite n with φ(n) | n − 1 would settle the question.
   - Cut off before writing notes: classical results 1932–1988, computational records,
     variants and recent work. Their web searches, the search answers and the URLs they
     downloaded are in the `interrupted/` folder next to the notes. Raw leads only.
+
+## Glossary
+
+- **Euler's totient function, φ(n).** The number of integers from 1 to n that share no
+  common factor with n. φ(10) = 4, counting 1, 3, 7 and 9. For a prime p, φ(p) = p − 1.
+  For a product of distinct primes, φ(p·q·r…) = (p − 1)(q − 1)(r − 1)…, so φ(15) = 2·4 = 8.
+- **a | b, "a divides b".** b is a whole-number multiple of a. 4 | 12, but 4 does not divide 14.
+- **Composite.** An integer greater than 1 that is not prime.
+- **Squarefree.** Not divisible by the square of any prime, so every prime factor appears
+  once. 30 = 2·3·5 is squarefree; 12 = 2²·3 is not.
+- **Number of prime factors, K.** How many different primes divide n. Papers write ω(n).
+- **gcd(a, b).** The greatest common divisor of a and b. They are coprime when it is 1.
+- **a ≡ b (mod m).** a and b leave the same remainder when divided by m.
+- **k.** For a solution n, the whole number (n − 1)/φ(n). It is 1 exactly when n is prime,
+  so a composite solution has k ≥ 2.
+- **Carmichael number.** A composite n that passes Fermat's primality test for every base:
+  a^(n−1) ≡ 1 (mod n) whenever gcd(a, n) = 1. The smallest is 561 = 3·11·17. Equivalently,
+  n is squarefree and p − 1 divides n − 1 for each prime p of n. Lehmer's condition asks for
+  more: the product of all the p − 1 must divide n − 1.
+- **Carmichael's function, λ(n).** The smallest exponent e with a^e ≡ 1 (mod n) for every a
+  coprime to n. It always divides φ(n).
+- **L(x).** The number of composite solutions up to x.
+- **O(…) and o(1).** Growth-rate shorthand. f = O(g) means f is at most a constant times g
+  for large x. o(1) stands for a quantity that shrinks to 0 as x grows.
+- **k-Lehmer number.** A composite n with φ(n) | (n − 1)^k, a weaker condition that does have
+  examples, such as 561 for k = 2. This k is an exponent, not the quotient above.
+- **Repunit.** A number whose digits are all 1, such as 111.
+- **Near miss.** A set of primes whose product m has m/φ(m) just below 2, so that 2·φ(m) − m
+  is tiny compared with m. These are where the search spends its time.
+- **Sieve.** Skipping candidates whose remainders modulo small primes show they cannot be a
+  prime factor of a solution.
 
 ## Basic structure of a solution
 
