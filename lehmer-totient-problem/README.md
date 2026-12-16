@@ -187,11 +187,14 @@ the plain scan.
   three results marked "yes, exactly" in the table above, and the limit of 11 that hand
   arguments reached. Each figure is confirmed in exact integer arithmetic. Output:
   [`search/results/conditional_bounds.txt`](search/results/conditional_bounds.txt).
+- **Two old hand computations.** `search/test_classical_arithmetic.py` re-runs a 1970 and a
+  1985 computation exactly. Each has a small slip, described in the survey report. Neither
+  affects a current bound.
 
 Commands:
 
     cd search
-    python3 -m unittest          # 27 tests, about 25 s
+    python3 -m unittest          # 29 tests, about 25 s
     python3 lehmer.py tree --max-k 14
     python3 lehmer.py tree --max-k 6 --sign -1
     python3 lehmer.py brute --limit 10000000
