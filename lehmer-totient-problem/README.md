@@ -23,6 +23,9 @@ A single composite n with φ(n) | n − 1 would settle the question.
   - `sibling_problems.md`: 17 other open problems that one integer would settle.
 - **Search prototype: done and tested through 14 prime factors**, and checked against two
   published searches. See [Search prototype](#search-prototype).
+- **15 prime factors: searched on 2026-12-16, no solution.** A second program, written
+  separately, repeats the 2026 search behind the claim of at least 16 prime factors. Its
+  counts equal the published ones exactly. See [Fifteen prime factors](#fifteen-prime-factors).
 - **Next step: not chosen.** The candidates are under [Open options](#open-options).
 
 The `interrupted/` folder next to the notes holds raw search logs from an earlier session
@@ -101,7 +104,7 @@ composite solution. Calling it a conjecture is a later convention.
 | 1997 | Wong | at least 15 prime factors | MSc thesis |
 | 2004 | Renze | at least 15 prime factors, n > 10^26 | unrefereed notebook |
 | 2006 | Pinch | at least 15 prime factors, n > 10^30 | conference poster; its abstract says 10^28 |
-| 2026 | Bhattacharjee | at least 16 prime factors, n > 10^35 | self-published, AI-assisted, never repeated |
+| 2026 | Bhattacharjee | at least 16 prime factors, n > 10^35 | self-published, AI-assisted; the 16-prime-factor part is repeated [here](#fifteen-prime-factors), the size bound is not |
 | 2026 | repository irreg/lehmer-bound | n > 10^34 (Lean proof), n > 10^52 (C search) | self-published by AI agents, unreviewed |
 
 With a side condition:
@@ -194,7 +197,7 @@ the plain scan.
 Commands:
 
     cd search
-    python3 -m unittest          # 29 tests, about 25 s
+    python3 -m unittest          # 64 tests, about 30 s
     python3 lehmer.py tree --max-k 14
     python3 lehmer.py tree --max-k 6 --sign -1
     python3 lehmer.py brute --limit 10000000
@@ -224,27 +227,121 @@ project has reviewed them.
 |---|---|---|
 | 13 | 730 | under 10 minutes in 1997 (Wong) |
 | 14 | 29,631 | under 3 days in 1997 (Wong); 4.6 s here |
-| 15 | 33,865,004 | 13 to 45 processor-minutes in C (Bhattacharjee 2026) |
+| 15 | 33,865,004 | 13 to 45 processor-minutes in C (Bhattacharjee 2026); about 2 minutes on 3 cores here, in Python |
 | 16 | about 9·10^13, an estimate | not attempted |
 
-Our engine finishes each prime set by testing every candidate for the next prime. That is
+`lehmer.py` finishes each prime set by testing every candidate for the next prime. That is
 fine through 14 prime factors and not beyond: `search/estimate_workload.py` puts 15 prime
 factors at roughly 2.6·10^14 such tests, 95% of them under ten near-miss prime sets. The
 2026 search finds the last two primes without scanning or factoring, by using the fact that
-the divisors it needs lie in a known residue class. A run of 15 prime factors here would
-need that method, or fast factoring.
+the divisors it needs lie in a known residue class. `frontier_search.py` does the same, and
+that is what makes 15 prime factors a two-minute job.
+
+## Fifteen prime factors
+
+`search/frontier_search.py` repeats the one search that nobody had checked: every n with
+exactly 15 prime factors. It was written from the published description of the method. We
+have not read or run the 2026 project's programs.
+
+### Method
+
+1. **The quotient is 2.** With 15 prime factors, (n − 1)/φ(n) must be 2 and 3 cannot
+   divide n. The program confirms this in exact arithmetic. It holds up to 32 prime factors.
+2. **The tree stops at 12 primes.** 55,125 sets of 12 primes pass the classical rules, and
+   54,985 of them leave room for a 13th prime.
+3. **The 13th prime is sieved.** The ranges hold 1,005,384,428 integers, of which
+   33,865,004 are admissible primes.
+4. **The last two primes are found without factoring.** Each set of 13 primes gives one
+   equation (a·p − b)(a·q − b) = c, where c has up to 58 digits. Both factors on the left
+   leave the same remainder modulo a, so their sum is known modulo a.
+   `search/residue_class.py` uses that to list every whole-number pair (p, q), prime or
+   not. Its docstring has the derivation. For 99.8% of the sets (those with a³ > c) this
+   takes one division and at most a couple of perfect-square tests.
+
+A set with no whole-number pair cannot be completed, so a negative answer rests on no
+primality test and no factoring.
+
+### Checks
+
+The expected answer is "nothing found", which a broken program would also give. So:
+
+- **Known answers.** Pointed at φ(n) | n + 1, the same program finds all five solutions
+  with 3 to 6 prime factors, and the two cases where the last factor is whole but not prime.
+- **Published counts.** The four counts in the table below equal the published ones.
+- **Planted pairs.** For about one set in 1,000 the solver is also given a made-up c with a
+  known pair. It returned 30,410 of 30,410.
+- **Direct division.** 1,757,216 sets with a short range were solved a second time by
+  dividing c by every candidate. No disagreement.
+- **Tests.** The solver agrees with trial division on every small input. Two tests confirm
+  that a solver which finds nothing is caught by the planted pairs and by the direct division.
+
+### Result
+
+| Count | Here | Bhattacharjee 2026 |
+|---|---|---|
+| Sets of 12 primes | 55,125 | 55,125 |
+| … with room for a 13th prime | 54,985 | 54,985 |
+| Sets of 13 primes (two-prime problems) | 33,865,004 | 33,865,004 |
+| … with a³ > c | 33,786,783 | 33,786,783 |
+| Whole-number pairs (p, q) above the 13th prime | 0 | 0 |
+
+**No composite n with φ(n) | n − 1 has exactly 15 prime factors.** With the searches
+through 14, a composite solution has at least 16 prime factors.
+
+This confirms the 2026 computation with a second program. It uses the same mathematical
+idea for the last two primes, so it is not a check by a different method. Nobody outside
+this project has reviewed either program, and the result is still unrefereed.
+
+The run took 134 seconds on 3 cores. Full output, with the validation runs:
+[`search/results/frontier_search.txt`](search/results/frontier_search.txt).
+
+    cd search
+    python3 frontier_search.py --primes 15 --workers 3
+    python3 frontier_search.py --primes 6 --sign -1 --exact-span 100000
+
+### Chance tally
+
+With all primes but the last fixed, the equation forces the last factor. It is a whole
+number only if a certain number t divides another, which happens about once in t tries if
+nothing special is going on. "Predicted" is the sum of 1/t over every case, a case being a
+set of all primes but the last. "Found" counts the cases where the last factor did come out
+whole, prime or not.
+
+| Equation | Prime factors | Cases | Predicted | Found |
+|---|---|---|---|---|
+| φ(n) \| n + 1 | 3 to 6 | 3,370 | 6.25 | 7 |
+| φ(n) \| n − 1 | 12 | 217 | 1.7·10^−11 | 0 |
+| φ(n) \| n − 1 | 13 | 11,936 | 1.1·10^−11 | 0 |
+| φ(n) \| n − 1 | 14 | about 1.6·10^7 | 7.6·10^−12 | 0 |
+| φ(n) \| n − 1 | 15 | about 4.3·10^13 | 4.9·10^−12 | 0 |
+
+Of the 7 found for φ(n) | n + 1, five are the known solutions and two have a last factor
+that is not prime.
+
+For φ(n) | n − 1 the smallest t met with 15 prime factors is 5.8·10^12, for the primes 5, 7,
+13, 17, 19, 23, 37, 59, 67, 73, 317, 9533, 12893 and 438124185013. So the closest call was
+still a 1-in-5.8-trillion chance.
+
+Cautions. The model is ours, it is crude, and it is neither published nor reviewed. For 14
+and 15 prime factors only the cases with t below 10^17 are looked at one by one. The rest
+are counted from the density of admissible primes, which a test holds to within 10% of the
+exact count on the 13-prime case. The tally says nothing about solutions with more than 15
+prime factors.
 
 ## Open options
 
 Nothing here is started. These are listed for a decision.
 
-- **Repeat the 15-prime search independently.** It would be the first outside check of the
-  2026 claim of at least 16 prime factors. It needs a residue-class or factoring solver for
-  the last two primes, and compiled code. Checkpoint: 33,865,004 final prime sets.
 - **Repeat a size bound** (10^35 or 10^52) with a search bounded by size. Those claims are
   also unchecked.
-- **Sixteen prime factors.** This is new ground, but it has about 9·10^13 final prime sets.
-  It needs a new idea for the few near-miss sets, not more hardware.
+- **Sixteen prime factors.** This is new ground, with about 9·10^13 sets of 14 primes
+  against 3.4·10^7 sets of 13 here. At the speed measured here that is tens of
+  processor-years, and for the tightest sets the solver's shortcut no longer applies. By
+  our estimate one set of twelve primes holds about two thirds of the work, spread over
+  some 4 million sets of thirteen. It needs a cluster, or a method that solves for three
+  primes at once.
+- **Extend or write up the chance tally.** Our survey found no published estimate of this
+  kind.
 - **A different problem.** `sibling_problems.md` ranks 17 candidates. Their frontiers need
   re-checking on GitHub and Zenodo first, because that is where the 2026 work appeared.
   Deaconescu's problem, for one, moved from 7 to 17 prime factors in 2025.

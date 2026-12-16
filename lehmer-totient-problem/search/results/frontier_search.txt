@@ -1,0 +1,188 @@
+Frontier-method search (frontier_search.py + residue_class.py), run on 2026-12-16
+Machine: 4 cores, Python 3.12.3, pure standard library.
+Each block is the program's own report.  'published' = Wong 1997 / Bhattacharjee 2026.
+
+=== 1. Known-answer test: the sister equation phi(n) | n + 1 (it has solutions) ===
+    command: python3 frontier_search.py --primes K --sign -1 --exact-span 100000
+
+phi(n) | n + 1, exactly 3 prime factors, quotient 2
+  tree nodes by depth                     [1]
+  sets of 0 primes                        1
+  ... with room for another prime         1
+  integers in those ranges                2
+  two-prime problems                      1
+  ... with a^3 > c                        0
+  ... solved by the older engine (a = 1)  1
+  largest c / a^3                         0.000e+00
+  work beyond the quick exit              0 divisions, 0 sums
+  whole-number pairs (p, q) found         1
+  near-solutions (2 primes, whole q)      0
+  SOLUTIONS                               1
+  planted pairs found                     0 of 0
+  problems re-solved by direct scan       0, disagreements 0
+  chance tally: cases                     1  (1 looked at one by one)
+  chance tally: near-solutions predicted  1.000e+00  (1.000e+00 from the one-by-one part)
+  smallest t                              1.000e+00  for (3, 5)
+  whole-number pair                       (3, 5, 17)
+  SOLUTION                                (3, 5, 17)
+  time                                    0.0 s
+
+phi(n) | n + 1, exactly 4 prime factors, quotient 2
+  tree nodes by depth                     [1, 2]
+  sets of 1 primes                        2
+  ... with room for another prime         2
+  integers in those ranges                7
+  two-prime problems                      1
+  ... with a^3 > c                        0
+  ... solved by the older engine (a = 1)  1
+  largest c / a^3                         0.000e+00
+  work beyond the quick exit              0 divisions, 0 sums
+  whole-number pairs (p, q) found         1
+  near-solutions (3 primes, whole q)      0
+  SOLUTIONS                               1
+  planted pairs found                     0 of 0
+  problems re-solved by direct scan       0, disagreements 0
+  chance tally: cases                     3  (3 looked at one by one)
+  chance tally: near-solutions predicted  1.220e+00  (1.220e+00 from the one-by-one part)
+  smallest t                              1.000e+00  for (3, 5, 17)
+  whole-number pair                       (3, 5, 17, 257)
+  SOLUTION                                (3, 5, 17, 257)
+  time                                    0.0 s
+
+phi(n) | n + 1, exactly 5 prime factors, quotient 2
+  tree nodes by depth                     [1, 3, 3]
+  sets of 2 primes                        3
+  ... with room for another prime         3
+  integers in those ranges                38
+  two-prime problems                      3
+  ... with a^3 > c                        0
+  ... solved by the older engine (a = 1)  1
+  largest c / a^3                         3.540e+02
+  work beyond the quick exit              39 divisions, 5 sums
+  whole-number pairs (p, q) found         2
+  near-solutions (4 primes, whole q)      0
+  SOLUTIONS                               2
+  planted pairs found                     0 of 0
+  problems re-solved by direct scan       2, disagreements 0
+  chance tally: cases                     22  (22 looked at one by one)
+  chance tally: near-solutions predicted  1.426e+00  (1.426e+00 from the one-by-one part)
+  smallest t                              1.000e+00  for (3, 5, 17, 257)
+  whole-number pair                       (3, 5, 17, 257, 65537)
+  whole-number pair                       (3, 5, 17, 353, 929)
+  SOLUTION                                (3, 5, 17, 257, 65537)
+  SOLUTION                                (3, 5, 17, 353, 929)
+  time                                    0.0 s
+
+phi(n) | n + 1, exactly 6 prime factors, quotient 2
+  tree nodes by depth                     [1, 3, 4, 8]
+  sets of 3 primes                        8
+  ... with room for another prime         7
+  integers in those ranges                723
+  two-prime problems                      44
+  ... with a^3 > c                        1
+  ... solved by the older engine (a = 1)  1
+  largest c / a^3                         1.311e+07
+  work beyond the quick exit              9,664 divisions, 1,814 sums
+  whole-number pairs (p, q) found         3
+  near-solutions (5 primes, whole q)      2
+  SOLUTIONS                               1
+  planted pairs found                     0 of 0
+  problems re-solved by direct scan       41, disagreements 0
+  chance tally: cases                     3,344  (3,344 looked at one by one)
+  chance tally: near-solutions predicted  2.601e+00  (2.601e+00 from the one-by-one part)
+  smallest t                              1.000e+00  for (3, 5, 17, 257, 65537)
+  whole-number pair                       (3, 5, 17, 257, 65537, 4294967297)
+  whole-number pair                       (3, 5, 17, 257, 65729, 22318913)
+  whole-number pair                       (3, 5, 17, 353, 929, 83623937)
+  near-solution                           (3, 5, 17, 257, 65537, 4294967297)
+  near-solution                           (3, 5, 17, 257, 65729, 22318913)
+  SOLUTION                                (3, 5, 17, 353, 929, 83623937)
+  time                                    0.0 s
+
+=== 2. Lehmer's equation, 12 to 14 prime factors (already settled; checks the program and the tally) ===
+    command: python3 frontier_search.py --primes K --exact-span 30000   (K = 12, 13: every tally case looked at one by one)
+             python3 frontier_search.py --primes 14
+
+phi(n) | n - 1, exactly 12 prime factors, quotient 2
+  tree nodes by depth                     [1, 5, 12, 19, 17, 14, 8, 7, 12, 29]
+  sets of 9 primes                        29
+  ... with room for another prime         28
+  integers in those ranges                852
+  two-prime problems                      63
+  ... with a^3 > c                        63
+  ... solved by the older engine (a = 1)  0
+  largest c / a^3                         0.000e+00
+  work beyond the quick exit              0 divisions, 0 sums
+  whole-number pairs (p, q) found         0
+  near-solutions (11 primes, whole q)     0
+  SOLUTIONS                               0
+  planted pairs found                     0 of 0
+  problems re-solved by direct scan       63, disagreements 0
+  chance tally: cases                     217  (217 looked at one by one)
+  chance tally: near-solutions predicted  1.661e-11  (1.661e-11 from the one-by-one part)
+  smallest t                              2.944e+11  for (5, 7, 13, 17, 19, 23, 37, 59, 67, 89, 173)
+  time                                    0.0 s
+
+phi(n) | n - 1, exactly 13 prime factors, quotient 2
+  tree nodes by depth                     [1, 6, 15, 23, 25, 19, 12, 17, 30, 60, 154]
+  sets of 10 primes                       154
+  ... with room for another prime         151
+  integers in those ranges                11,353
+  two-prime problems                      730   (published: 730, same)
+  ... with a^3 > c                        730
+  ... solved by the older engine (a = 1)  0
+  largest c / a^3                         0.000e+00
+  work beyond the quick exit              0 divisions, 0 sums
+  whole-number pairs (p, q) found         0
+  near-solutions (12 primes, whole q)     0
+  SOLUTIONS                               0
+  planted pairs found                     0 of 0
+  problems re-solved by direct scan       727, disagreements 0
+  chance tally: cases                     11,936  (11,936 looked at one by one)
+  chance tally: near-solutions predicted  1.104e-11  (1.104e-11 from the one-by-one part)
+  smallest t                              6.922e+11  for (5, 7, 13, 17, 19, 23, 37, 59, 83, 109, 173, 199)
+  time                                    0.0 s
+
+phi(n) | n - 1, exactly 14 prime factors, quotient 2
+  tree nodes by depth                     [1, 6, 16, 27, 29, 23, 22, 33, 58, 127, 335, 1654]
+  sets of 11 primes                       1,654
+  ... with room for another prime         1,635
+  integers in those ranges                480,412
+  two-prime problems                      29,631   (published: 29,631, same)
+  ... with a^3 > c                        29,619
+  ... solved by the older engine (a = 1)  0
+  largest c / a^3                         8.430e+02
+  work beyond the quick exit              91 divisions, 49 sums
+  whole-number pairs (p, q) found         0
+  near-solutions (13 primes, whole q)     0
+  SOLUTIONS                               0
+  planted pairs found                     5 of 5
+  problems re-solved by direct scan       24,031, disagreements 0
+  chance tally: cases                     16,384,962  (43,237 looked at one by one)
+  chance tally: near-solutions predicted  7.593e-12  (5.541e-12 from the one-by-one part)
+  smallest t                              9.455e+11  for (5, 7, 13, 17, 19, 23, 37, 59, 67, 163, 173, 199, 6823)
+  time                                    2.7 s
+
+=== 3. Lehmer's equation, 15 prime factors ===
+    command: python3 frontier_search.py --primes 15 --workers 3
+
+phi(n) | n - 1, exactly 15 prime factors, quotient 2
+  tree nodes by depth                     [1, 6, 18, 30, 34, 37, 41, 56, 103, 218, 616, 3227, 55125]
+  sets of 12 primes                       55,125   (published: 55,125, same)
+  ... with room for another prime         54,985   (published: 54,985, same)
+  integers in those ranges                1,005,384,428
+  two-prime problems                      33,865,004   (published: 33,865,004, same)
+  ... with a^3 > c                        33,786,783   (published: 33,786,783, same)
+  ... solved by the older engine (a = 1)  0
+  largest c / a^3                         5.120e+14
+  work beyond the quick exit              116,794,274 divisions, 58,437,607 sums
+  whole-number pairs (p, q) found         0
+  near-solutions (14 primes, whole q)     0
+  SOLUTIONS                               0
+  planted pairs found                     30,410 of 30,410
+  problems re-solved by direct scan       1,757,216, disagreements 0
+  chance tally: cases                     42,817,543,035,842  (18,748 looked at one by one)
+  chance tally: near-solutions predicted  4.911e-12  (2.022e-12 from the one-by-one part)
+  smallest t                              5.765e+12  for (5, 7, 13, 17, 19, 23, 37, 59, 67, 73, 317, 9533, 12893, 438124185013)
+  time                                    134.2 s
+
