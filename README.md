@@ -5,7 +5,7 @@ One directory per problem.
 
 | Problem | Area | Status |
 |---|---|---|
-| [Lehmer's totient problem](lehmer-totient-problem/) | Number theory | Open since 1932. Literature survey in progress. Search prototype finds no solution with 14 or fewer prime factors. |
+| [Lehmer's totient problem](lehmer-totient-problem/) | Number theory | Open since 1932. Literature survey done (December 2026). Search prototype finds no solution with 14 or fewer prime factors. |
 
 ## Layout
 

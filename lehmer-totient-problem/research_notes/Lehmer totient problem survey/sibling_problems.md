@@ -1,5 +1,19 @@
 # Sibling problems of Lehmer's totient problem: open number-theory problems that a single explicit integer would settle
 
+> Reviewer's note, 2026-12-16. These notes were read in full and spot-checked: the recent arXiv
+> preprints cited here exist with the stated authors and titles; OEIS A050474, A203966 and
+> A389878 say what is quoted; both solutions of Subbarao's congruence were recomputed.
+>
+> One correction. Section 8 says Deaconescu's problem has no bound beyond seven prime factors
+> and no numerical frontier. A 2025 paper (S. Mandal, Annals of West University of Timisoara
+> 61, [arXiv:2507.02930](https://arxiv.org/abs/2507.02930)) proves at least 17 prime factors
+> and n > 5.86·10^22; see `variants_and_recent_work.md`, section 4. Read the tractability
+> ranking for that problem (tier 1, item 4, and project D) with this in mind.
+>
+> One caution. In late 2026 several stale frontiers in this area were claimed by self-published
+> projects on GitHub and Zenodo that an arXiv search does not find. Re-check any problem
+> below on those sites before starting work on it.
+
 Scope note. All web checks were made on 2026-12-13; "no newer record found" means my searches on that date found none. Every factual bullet carries a source link and one of three labels:
 
 - **[P]** verified in primary source (I read the statement in the paper or preprint text, or on the computing project's own page or data file)
