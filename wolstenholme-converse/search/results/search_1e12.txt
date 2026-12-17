@@ -1,0 +1,22 @@
+Search for composite n <= 1000000000000, not prime powers, with binomial(2n-1, n-1) ≡ 1 (mod n)
+primes p examined: 57083 (3 to 707106), in 60 pieces
+time: 1439.8 s elapsed, 3818.3 s of processor time
+
+Tally by size of p. "members" are the m in G(p) with 2p < m <= N/p.
+"hits" are the odd members m, prime to p, that divide w(p) - 1; chance 1/m each.
+"two-prime" is the expected number of hits with m prime, i.e. of solutions p·q.
+digits of p    primes       members      predicted   ratio | hits pred  hits | two-prime |    checks
+1                   3      51952557     51840085.8  1.0022 |     0.685     0 |     0.462 |  11796405
+2                  21     244276220    245178566.5  0.9963 |     0.723     1 |     0.196 |   3645102
+3                 143     132389639    132352472.9  1.0003 |     0.814     1 |     0.157 |    501477
+4                1061      27971174     27966959.9  1.0002 |     0.612     0 |     0.097 |    201260
+5                8363       4192450      4187842.1  1.0011 |     0.354     1 |     0.051 |     32103
+6               47492        309893       310480.8  0.9981 |     0.083     0 |     0.012 |       209
+all             57083     461091933    461836408.0  0.9984 |     3.270     3 |     0.975 |  16176556
+
+exact checks made: 16176556
+undecided cases: 0
+SOLUTIONS: 3
+  27173 = 29 · 937
+  2001341 = 787 · 2543
+  16024189487 = 69239 · 231433

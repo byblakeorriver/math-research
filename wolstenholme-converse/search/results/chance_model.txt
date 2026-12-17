@@ -1,0 +1,31 @@
+Test of the two conditions, one at a time, on every pair of primes p < q in a box
+primes 5 <= p <= 2000, primes 2p < q <= 1000000: 23545168 pairs
+(A) q divides w(p) - 1:  found 203, model 202.1
+(B) p divides w(q) - 1:  found 16954, model 16402.5  (7950558 of the q have allowed digits)
+both at once (solutions p·q): [(29, 937), (787, 2543)]
+
+Expected number of two-prime solutions n = p·q <= N, p >= 5, under the model
+  N = 10^9   0.551
+  N = 10^10  0.597
+  N = 10^11  0.640
+  N = 10^12  0.679
+  N = 10^13  0.716
+  N = 10^14  0.750
+  N = 10^15  0.782
+  N = 10^16  0.813
+  N = 2·10^10 0.610   (three are known)
+
+Expected new two-prime solutions above 2·10^10 (smallest prime still open: 19)
+  up to 10^11  0.029   chance of at least one:  2.9%
+  up to 10^12  0.069   chance of at least one:  6.6%
+  up to 10^13  0.105   chance of at least one: 10.0%
+  up to 10^14  0.140   chance of at least one: 13.0%
+  up to 10^15  0.172   chance of at least one: 15.8%
+  up to 10^16  0.202   chance of at least one: 18.3%
+
+Expected new two-prime solutions above 10^12 (smallest prime still open: 23)
+  up to 10^13  0.037   chance of at least one:  3.6%
+  up to 10^14  0.071   chance of at least one:  6.8%
+  up to 10^15  0.103   chance of at least one:  9.8%
+  up to 10^16  0.133   chance of at least one: 12.5%
+
