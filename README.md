@@ -6,7 +6,7 @@ One directory per problem.
 | Problem | Area | Status |
 |---|---|---|
 | [Lehmer's totient problem](lehmer-totient-problem/) | Number theory | Open since 1932. Literature survey done (December 2026). Search prototype finds no solution with 14 or fewer prime factors. |
-| [The converse of Wolstenholme's theorem](wolstenholme-converse/) | Number theory | Open (Jones's conjecture). Frontier check done (December 2026). A search finds the three known composite solutions of the weaker congruence modulo n and no other below 10^12. |
+| [The converse of Wolstenholme's theorem](wolstenholme-converse/) | Number theory | Open (Jones's conjecture). Frontier check done (December 2026). A search, in Python and in a much faster Rust version, finds the three known composite solutions of the weaker congruence modulo n and no other below 10^14. |
 
 ## Layout
 
@@ -16,3 +16,4 @@ Each problem directory holds:
 - `reports/`: long-form literature surveys, where one was made
 - `research_notes/`: the source-cited notes behind each survey
 - `search/`: code, tests and results of computational experiments
+- `search-rs/`: a Rust version of a search, where speed matters

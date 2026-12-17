@@ -149,14 +149,14 @@ def main():
     print('both at once (solutions p·q):', counts['both'])
     print()
     print('Expected number of two-prime solutions n = p·q <= N, p >= 5, under the model')
-    for k in (9, 10, 11, 12, 13, 14, 15, 16):
+    for k in (9, 10, 11, 12, 13, 14, 15, 16, 17):
         print('  N = 10^%-2d  %.3f' % (k, expected_two_prime(10 ** k)))
     print('  N = 2·10^10 %.3f   (three are known)' % expected_two_prime(2 * 10 ** 10))
     print()
-    for searched, label in ((2 * 10 ** 10, '2·10^10'), (10 ** 12, '10^12')):
+    for searched, label in ((2 * 10 ** 10, '2·10^10'), (10 ** 12, '10^12'), (10 ** 14, '10^14')):
         print('Expected new two-prime solutions above %s (smallest prime still open: %d)'
               % (label, smallest_open_prime(searched)))
-        for k in (11, 12, 13, 14, 15, 16):
+        for k in (11, 12, 13, 14, 15, 16, 17):
             if 10 ** k > searched:
                 e = expected_new(searched, 10 ** k)
                 print('  up to 10^%-2d  %.3f   chance of at least one: %4.1f%%' % (k, e, 100 * (1 - exp(-e))))

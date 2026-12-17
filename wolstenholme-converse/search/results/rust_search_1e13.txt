@@ -1,0 +1,31 @@
+Search for composite n <= 10000000000000, not prime powers, with binomial(2n-1, n-1) ≡ 1 (mod n)
+Rust program, 3 threads, 173.9 s; vector instructions used
+primes p examined: 165140 (3 to 2236067)
+
+Tally by size of p. "members" are the m in G(p) with 2p < m <= N/p.
+"A tests" are the members that could be a prime q dividing w(p) - 1; "A hits" are those that are.
+"candidates" are the n = p·m sent to the full test for a third prime factor.
+digits of p     primes         members         predicted    ratio      A tests  A hits   candidates
+1                    3       248402270       247850061.0   1.0022     91214302       0     54279836
+2                   21      1562100868      1563426122.1   0.9992    232351713       1     21034306
+3                  143      1004669638      1004548693.7   1.0001    101592798       1      2999580
+4                 1061       216438640       216464485.4   0.9999     15709233       0      1195263
+5                 8363        30892359        30891333.4   1.0000      1802741       1       272666
+6                68906         3610373         3612102.3   0.9995       383562       0         7584
+7                86643          119561          119375.9   1.0016        34585       0            4
+all             165140      3066233709      3066912173.9   0.9998    443088934       3     79789239
+sum of all members modulo 2^64: 3799660470116140998
+
+numbers passing for every prime factor: 9
+  of which fail for a repeated prime factor: 6
+    333 = 3^2 · 37
+    30899 = 11 · 53^2
+    61479 = 3^5 · 11 · 23
+    115625 = 5^5 · 37
+    708831 = 3^5 · 2917
+    2126493 = 3^6 · 2917
+undecided cases: 0
+SOLUTIONS: 3
+  27173 = 29 · 937
+  2001341 = 787 · 2543
+  16024189487 = 69239 · 231433

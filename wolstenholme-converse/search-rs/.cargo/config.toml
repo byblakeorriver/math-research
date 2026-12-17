@@ -1,0 +1,3 @@
+# Compile for the processor of this machine (AVX2, BMI2, ADX and so on).
+[build]
+rustflags = ["-C", "target-cpu=native"]

@@ -219,7 +219,7 @@ class TestIsSolution(unittest.TestCase):
             self.assertFalse(W.w_mod_prime_power(n, p, 2) == 1 and W.w_mod_prime_power(n, q, 2) == 1, n)
 
 
-class TestPrimePowers1e12(unittest.TestCase):
+class TestPrimePowerCounterexamples(unittest.TestCase):
     """The search skips prime powers. These checks cover them for the conjecture modulo n^3.
 
     For p >= 5, Jacobsthal's congruence gives w(p^k) ≡ w(p^(k-1)) (mod p^(3k)), so a prime power
@@ -241,19 +241,19 @@ class TestPrimePowers1e12(unittest.TestCase):
             for k in (2, 3):
                 self.assertEqual(W.w(p ** k) % p ** (3 * k), W.w(p ** (k - 1)) % p ** (3 * k), (p, k))
 
-    def test_no_power_of_three_up_to_1e12_is_one_modulo_243(self):
+    def test_no_power_of_three_up_to_1e16_is_one_modulo_243(self):
         k = 2
-        while 3 ** k <= 10 ** 12:
+        while 3 ** k <= 10 ** 16:
             self.assertEqual(W.w_mod_prime_power(3 ** k, 3, 5), 10, k)
             k += 1
-        self.assertEqual(k, 26)
+        self.assertEqual(k, 34)
 
-    def test_no_power_of_two_up_to_1e12_is_one_modulo_64(self):
+    def test_no_power_of_two_up_to_1e16_is_one_modulo_64(self):
         k = 2
-        while 2 ** k <= 10 ** 12:
+        while 2 ** k <= 10 ** 16:
             self.assertEqual(W.w_mod_prime_power(2 ** k, 2, 6), 35, k)
             k += 1
-        self.assertEqual(k, 40)
+        self.assertEqual(k, 54)
 
 
 if __name__ == '__main__':
